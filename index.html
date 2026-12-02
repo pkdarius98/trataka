@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trataka 5 Phút - Định Tâm & Tập Trung</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #050505;
+    color: #b0b0b0;
+    font-family: system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    padding: 20px;
+  }
+
+  /* Điểm neo thị giác (Chấm sáng dịu) */
+  #anchor-container {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: margin 0.6s ease;
+  }
+
+  body.active-session #anchor-container {
+    margin-bottom: 40px;
+  }
+
+  #bindu-dot {
+    width: 14px;
+    height: 14px;
+    background-color: #f5e6c8;
+    border-radius: 50%;
+    box-shadow: 0 0 18px 4px rgba(245, 230, 200, 0.25);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  #bindu-dot.dimmed {
+    opacity: 0.08;
+    transform: scale(0.8);
+  }
+
+  /* Bảng chỉ dẫn trước khi bắt đầu */
+  #guide-box {
+    background-color: #0e0e0e;
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 20px 24px;
+    max-width: 520px;
+    width: 100%;
+    margin-bottom: 24px;
+    text-align: left;
+    transition: opacity 0.4s ease;
+  }
+
+  #guide-box h3 {
+    color: #e0e0e0;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1f1f1f;
+  }
+
+  .guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #999;
+    line-height: 1.45;
+  }
+
+  .guide-list li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .guide-time {
+    color: #d4c4a8;
+    font-weight: 500;
+    min-width: 48px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .guide-note {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #222;
+    font-size: 0.82rem;
+    color: #777;
+  }
+
+  /* Khu vực thông tin trạng thái */
+  #status-panel {
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  #phase-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+  }
+
+  #phase-desc {
+    font-size: 0.95rem;
+    color: #777;
+    line-height: 1.5;
+    min-height: 45px;
+  }
+
+  #timer-display {
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    color: #555;
+    margin: 16px 0;
+  }
+
+  /* Nút điều khiển */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  button {
+    background: #161616;
+    color: #ccc;
+    border: 1px solid #333;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  button:hover {
+    background: #222;
+    color: #fff;
+    border-color: #555;
+  }
+
+  button#start-btn {
+    background: #24201a;
+    border-color: #5c503e;
+    color: #f5e6c8;
+  }
+
+  button#start-btn:hover {
+    background: #332d24;
+  }
+
+  /* Thanh tiến trình siêu mảnh dưới đáy */
+  #progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background-color: #6e6353;
+    transition: width 1s linear;
+  }
+</style>
+</head>
+<body>
+
+  <div id="anchor-container">
+    <div id="bindu-dot"></div>
+  </div>
+
+  <!-- Bảng chỉ dẫn hiển thị trước khi bắt đầu -->
+  <div id="guide-box">
+    <h3>Quy trình thực hành Trataka (5 Phút)</h3>
+    <ul class="guide-list">
+      <li><span class="guide-time">00:30</span><span><strong>Tĩnh thân:</strong> Nhắm mắt, ngồi thẳng lưng, tay chân bất động, thở sâu 3 nhịp.</span></li>
+      <li><span class="guide-time">01:30</span><span><strong>Nhìn điểm neo:</strong> Mở mắt nhìn cố định vào chấm sáng, hạn chế chớp mắt.</span></li>
+      <li><span class="guide-time">01:00</span><span><strong>Quán tưởng nội:</strong> Nhắm mắt, quan sát đốm lưu ảnh giữa hai chân mày.</span></li>
+      <li><span class="guide-time">01:00</span><span><strong>Chu kỳ lặp lại:</strong> Mở mắt nhìn chấm sáng (45s), sau đó nhắm mắt nghỉ (15s).</span></li>
+      <li><span class="guide-time">01:00</span><span><strong>Palming:</strong> Chà ấm hai lòng bàn tay, úp khum lên hốc mắt đang nhắm để thư giãn.</span></li>
+    </ul>
+    <div class="guide-note">
+      * Giữ khoảng cách mắt 60–80 cm. Nhấn <strong>F11</strong> để bật toàn màn hình và nghe tiếng chuông báo chuyển bước.
+    </div>
+  </div>
+
+  <div id="status-panel">
+    <div id="phase-title" style="display:none;"></div>
+    <div id="phase-desc" style="display:none;"></div>
+    <div id="timer-display">05:00</div>
+    <div class="controls">
+      <button id="start-btn">Bắt đầu tập</button>
+      <button id="reset-btn" style="display:none;">Dừng / Đặt lại</button>
+    </div>
+  </div>
+
+  <div id="progress-bar"></div>
+
+<script>
+  const PHASES = [
+    {
+      start: 0, end: 30,
+      title: "1. Thiết lập & Tĩnh thân (30s)",
+      desc: "Nhắm mắt, hít thở sâu 3 nhịp. Giữ tay chân và cơ thể bất động hoàn toàn.",
+      dotActive: false
+    },
+    {
+      start: 30, end: 120,
+      title: "2. Nhìn điểm neo — Trataka ngoại (90s)",
+      desc: "Mở mắt, nhìn cố định vào tâm điểm sáng. Hạn chế chớp mắt, bỏ qua mọi suy nghĩ.",
+      dotActive: true
+    },
+    {
+      start: 120, end: 180,
+      title: "3. Quán tưởng nội tâm — Trataka nội (60s)",
+      desc: "Nhắm mắt lại. Tập trung quan sát đốm lưu ảnh giữa hai chân mày cho đến khi tan biến.",
+      dotActive: false
+    },
+    {
+      start: 180, end: 225,
+      title: "4a. Chu kỳ nhìn thứ hai (45s)",
+      desc: "Mở mắt từ từ, tiếp tục khóa ánh nhìn vào điểm sáng.",
+      dotActive: true
+    },
+    {
+      start: 225, end: 240,
+      title: "4b. Quán tưởng ngắn (15s)",
+      desc: "Nhắm mắt lại, giữ tâm trí tĩnh lặng với hình ảnh lưu lại.",
+      dotActive: false
+    },
+    {
+      start: 240, end: 300,
+      title: "5. Thư giãn mắt — Palming (60s)",
+      desc: "Chà nóng hai lòng bàn tay trong 10s rồi úp nhẹ lên hốc mắt đang nhắm. Thở sâu.",
+      dotActive: false
+    }
+  ];
+
+  const TOTAL_SECONDS = 300;
+  let elapsed = 0;
+  let timerId = null;
+  let currentPhaseIdx = -1;
+  let audioCtx = null;
+
+  const dotEl = document.getElementById('bindu-dot');
+  const guideBoxEl = document.getElementById('guide-box');
+  const titleEl = document.getElementById('phase-title');
+  const descEl = document.getElementById('phase-desc');
+  const timerEl = document.getElementById('timer-display');
+  const progressEl = document.getElementById('progress-bar');
+  const startBtn = document.getElementById('start-btn');
+  const resetBtn = document.getElementById('reset-btn');
+
+  function playBell(freq = 432, duration = 2.5) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const harmonic = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    harmonic.type = 'sine';
+    harmonic.frequency.setValueAtTime(freq * 2, now);
+
+    const harmonicGain = audioCtx.createGain();
+    harmonicGain.gain.setValueAtTime(0.08, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.25, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    harmonic.connect(harmonicGain);
+    harmonicGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    harmonic.start(now);
+    osc.stop(now + duration);
+    harmonic.stop(now + duration);
+  }
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function updateUI() {
+    const remaining = TOTAL_SECONDS - elapsed;
+    timerEl.textContent = formatTime(remaining);
+    progressEl.style.width = `${(elapsed / TOTAL_SECONDS) * 100}%`;
+
+    const phaseIdx = PHASES.findIndex(p => elapsed >= p.start && elapsed < p.end);
+    if (phaseIdx !== -1 && phaseIdx !== currentPhaseIdx) {
+      currentPhaseIdx = phaseIdx;
+      const p = PHASES[phaseIdx];
+      titleEl.textContent = p.title;
+      descEl.textContent = p.desc;
+
+      if (p.dotActive) {
+        dotEl.classList.remove('dimmed');
+        playBell(528, 2.2);
+      } else {
+        dotEl.classList.add('dimmed');
+        playBell(396, 2.5);
+      }
+    }
+  }
+
+  function startSession() {
+    if (timerId) return;
+    document.body.classList.add('active-session');
+    guideBoxEl.style.display = 'none';
+    titleEl.style.display = 'block';
+    descEl.style.display = 'block';
+    startBtn.style.display = 'none';
+    resetBtn.style.display = 'inline-block';
+    updateUI();
+
+    timerId = setInterval(() => {
+      elapsed++;
+      if (elapsed >= TOTAL_SECONDS) {
+        clearInterval(timerId);
+        timerId = null;
+        titleEl.textContent = "Hoàn thành chu kỳ Trataka";
+        descEl.textContent = "Hạ tay xuống, chớp mắt nhẹ vài lần trước khi nhìn lại màn hình sáng.";
+        timerEl.textContent = "00:00";
+        progressEl.style.width = "100%";
+        dotEl.classList.remove('dimmed');
+        playBell(432, 3.5);
+        return;
+      }
+      updateUI();
+    }, 1000);
+  }
+
+  function resetSession() {
+    clearInterval(timerId);
+    timerId = null;
+    elapsed = 0;
+    currentPhaseIdx = -1;
+    document.body.classList.remove('active-session');
+    guideBoxEl.style.display = 'block';
+    titleEl.style.display = 'none';
+    descEl.style.display = 'none';
+    timerEl.textContent = "05:00";
+    progressEl.style.width = "0%";
+    dotEl.classList.remove('dimmed');
+    startBtn.style.display = 'inline-block';
+    resetBtn.style.display = 'none';
+  }
+
+  startBtn.addEventListener('click', startSession);
+  resetBtn.addEventListener('click', resetSession);
+</script>
+</body>
+</html>
